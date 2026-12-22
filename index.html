@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatiza-T — Tu negocio reserva solo, 24/7</title>
+<meta name="description" content="Asistente de WhatsApp que reserva citas, recuerda y rellena huecos en tu clínica o peluquería, 24/7. Demo gratuita de 15 minutos con tu propio negocio. El Campello – Alicante.">
+<link rel="icon" href="img/logo-c-simbolo.png">
+<style>
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-800-normal.woff2') format('woff2');font-weight:800}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-500-normal.woff2') format('woff2');font-weight:500}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600}
+
+:root{
+  --marino:#0A1230; --profundo:#060B21; --tarjeta:#0E183C;
+  --cian:#17C3D8; --turquesa:#1FE0C0; --ambar:#E8A33D;
+  --blanco:#F4F7FA; --niebla:#9AA7BD;
+  --grad:linear-gradient(120deg,var(--turquesa),var(--cian));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--marino);color:var(--blanco);font-family:'Inter',system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.15}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--grad);color:#04263B;box-shadow:0 8px 30px rgba(23,195,216,.30)}
+.btn-ghost{border:1px solid rgba(23,195,216,.5);color:var(--blanco)}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--turquesa);border:1px solid rgba(31,224,192,.4);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+section{padding:88px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:2.1rem;margin-bottom:14px}
+.sec-head p{color:var(--niebla)}
+/* header */
+header{background:#060B21;border-bottom:1px solid rgba(23,195,216,.15)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:800;font-size:1.25rem;color:var(--blanco);text-decoration:none}
+brand img{height:38px;width:auto}
+.brand .t{color:var(--cian)}
+.nav .btn{padding:10px 22px;font-size:.92rem}
+/* hero */
+.hero{position:relative;padding:90px 0;background:url('img/hero-peluqueria-noche.webp') center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,11,33,.94) 30%,rgba(6,11,33,.62) 62%,rgba(6,11,33,.28))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:3.2rem;font-weight:800;margin-bottom:20px}
+.hero .sub{color:#C9D4E6;font-size:1.13rem;max-width:540px;margin-bottom:16px}
+.hero .escena{color:var(--niebla);font-size:.98rem;max-width:540px;margin-bottom:30px}
+.hero .escena strong{color:var(--ambar);font-weight:600}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.hero .micro{color:var(--niebla);font-size:.88rem}
+.hero-phone{max-width:340px;justify-self:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.metricas{border-top:1px solid rgba(23,195,216,.15);border-bottom:1px solid rgba(23,195,216,.15);background:var(--profundo)}
+.metricas .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px;text-align:center}
+.metricas b{display:block;font-family:'Sora',sans-serif;font-size:1.5rem}
+.metricas span{color:var(--niebla);font-size:.9rem}
+/* problema */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--tarjeta);border:1px solid rgba(23,195,216,.18);border-radius:18px;padding:28px}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+.card p{color:var(--niebla);font-size:.97rem}
+.card .ico{margin-bottom:14px;line-height:0}
+.ejemplo{margin-top:26px;background:linear-gradient(120deg,rgba(232,163,61,.13),rgba(23,195,216,.08));border:1px solid rgba(232,163,61,.35);border-radius:18px;padding:26px 28px}
+.ejemplo b{color:var(--ambar)}
+.ejemplo small{display:block;color:var(--niebla);margin-top:8px}
+/* antes despues */
+.tabla{width:100%;border-collapse:collapse;background:var(--tarjeta);border-radius:18px;overflow:hidden}
+.tabla th,.tabla td{padding:16px 20px;text-align:left;border-bottom:1px solid rgba(154,167,189,.14);font-size:.98rem}
+.tabla th{font-family:'Sora',sans-serif;background:var(--profundo)}
+.tabla td:first-child{color:var(--niebla)}
+.tabla td:last-child{color:var(--turquesa);font-weight:600}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paso{background:var(--profundo);border:1px solid rgba(23,195,216,.18);border-radius:18px;padding:28px}
+.paso .num{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.paso h3{margin:10px 0 8px;font-size:1.12rem}
+.paso p{color:var(--niebla);font-size:.96rem}
+/* incluye */
+.incluye{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.incluye .card ul{list-style:none;margin-top:6px}
+.incluye .card li{color:var(--niebla);font-size:.96rem;padding:5px 0 5px 24px;position:relative}
+.incluye .card li::before{content:"";position:absolute;left:0;top:13px;width:11px;height:3px;border-radius:2px;background:var(--grad)}
+/* demo */
+.demo{background:var(--profundo)}
+.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.demo img{border-radius:22px;border:1px solid rgba(23,195,216,.25)}
+.demo h2{font-size:2rem;margin-bottom:14px}
+.demo p{color:var(--niebla);margin-bottom:22px}
+/* precios */
+.precios{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.precio{background:var(--tarjeta);border:1px solid rgba(23,195,216,.2);border-radius:20px;padding:34px;position:relative}
+.precio.destacado{border:2px solid var(--turquesa);box-shadow:0 20px 60px rgba(31,224,192,.12)}
+.precio .plazas{position:absolute;top:-14px;right:24px;background:var(--grad);color:#04263B;font-weight:700;font-size:.8rem;padding:5px 14px;border-radius:999px}
+.precio h3{font-size:1.25rem;margin-bottom:4px}
+.precio .desde{color:var(--niebla);font-size:.92rem;margin-bottom:18px}
+.precio .cifra{font-family:'Sora',sans-serif;font-size:2.5rem;font-weight:800}
+.precio .cifra small{font-size:1rem;color:var(--niebla);font-weight:600}
+.precio ul{list-style:none;margin:18px 0 24px}
+.precio li{padding:5px 0 5px 24px;position:relative;color:#C9D4E6;font-size:.97rem}
+.precio li::before{content:"";position:absolute;left:0;top:13px;width:11px;height:3px;border-radius:2px;background:var(--grad)}
+.condiciones{margin-top:18px;color:var(--niebla);font-size:.92rem;text-align:center}
+/* prueba social */
+.testimonios{background:var(--profundo);text-align:center}
+.testimonios .hueco{border:1px dashed rgba(154,167,189,.45);border-radius:18px;padding:38px 26px;max-width:760px;margin:0 auto}
+.testimonios .hueco h3{margin-bottom:10px}
+.testimonios .hueco p{color:var(--niebla)}
+/* faq */
+.capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.capturas figure{margin:0}.capturas img{width:100%;height:520px;object-fit:cover;object-position:top;border-radius:22px;border:1px solid rgba(23,195,216,.25)}.capturas figcaption{color:var(--niebla);font-size:.95rem;margin-top:12px}.capturas figcaption b{color:#fff;display:block;margin-bottom:4px}@media(max-width:820px){.capturas{grid-template-columns:1fr}.capturas img{height:auto}}
+.faq details{background:var(--tarjeta);border:1px solid rgba(23,195,216,.16);border-radius:14px;margin-bottom:12px;padding:18px 22px}
+.faq summary{cursor:pointer;font-family:'Sora',sans-serif;font-weight:600;font-size:1.02rem}
+.faq details p{color:var(--niebla);margin-top:10px;font-size:.97rem}
+/* cierre */
+.cierre{text-align:center;background:linear-gradient(180deg,var(--marino),var(--profundo))}
+.cierre h2{font-size:2.3rem;margin-bottom:16px}
+.cierre p{color:var(--niebla);max-width:600px;margin:0 auto 28px}
+footer{padding:34px 0;border-top:1px solid rgba(23,195,216,.15);color:var(--niebla);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .hero .wrap,.demo .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:2.3rem}
+  .cards,.pasos,.incluye{grid-template-columns:1fr}
+  .precios{grid-template-columns:1fr}
+  .metricas .wrap{grid-template-columns:repeat(2,1fr)}
+  section{padding:60px 0}
+  .hero{padding-top:60px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="img/logo-c-simbolo.png" alt="Automatiza-T">Automatiza<span class="t">-T</span></a>
+    <a class="btn btn-wa" href="#demo">Demo gratuita</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Clínicas y peluquerías · El Campello – Alicante</span>
+      <h1>Tu negocio <span class="grad-text">reserva solo</span>, 24/7.</h1>
+      <p class="sub">Instalamos en tu WhatsApp un asistente que atiende, reserva en tu agenda, recuerda cada cita y rellena los huecos que se liberan. Tú no tocas nada: lo dejamos funcionando en tu negocio.</p>
+      <p class="escena"><strong>Domingo, 23:10.</strong> Una clienta escribe «¿tenéis hueco el jueves?». Tu negocio está cerrado. El asistente le ofrece los huecos reales, cierra la cita y la deja en tu calendario. El lunes, tú solo tienes que abrir la agenda.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#demo">Quiero mi demo gratuita de 15 min</a>
+        <a class="btn btn-ghost" href="#como">Ver cómo funciona</a>
+      </div>
+      <p class="micro">Demo con tu propio negocio: tu nombre, tus servicios, tus horarios. Sin compromiso y sin pagar nada.</p>
+    </div>
+    <img class="hero-phone" src="img/duena-calendario.webp" alt="La dueña de un negocio revisa su calendario lleno de citas en el móvil" style="border-radius:22px">
+  </div>
+</section>
+
+<div class="metricas">
+  <div class="wrap">
+    <div><b>En segundos</b><span>tiempo de respuesta, siempre</span></div>
+    <div><b>24/7</b><span>también noches, domingos y festivos</span></div>
+    <div><b>7 días</b><span>de la señal a verlo reservando</span></div>
+    <div><b>0</b><span>permanencia: cancelas cuando quieras</span></div>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>El problema no es tu trabajo. Es el móvil que no puedes coger.</h2>
+      <p>Tres agujeros por los que un negocio con agenda pierde dinero cada semana, en silencio:</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h3>El mensaje que queda sin atender</h3><p>Estás con un cliente en las manos y entra un WhatsApp pidiendo cita. Si contestas horas después, esa cita ya se ha ido a la competencia.</p></div>
+      <div class="card"><div class="ico"><svg style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>El «no presentado»</h3><p>Reservó, no apareció y no avisó. Ese hueco ya no se puede vender: es una hora muerta. En negocios con agenda, entre un 10 % y un 20 % de las citas acaban en plantón.</p></div>
+      <div class="card"><div class="ico"><svg style="width:30px;height:30px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div><h3>El que escribe cuando has cerrado</h3><p>La mayoría de la gente pide cita cuando sale de trabajar: de noche, en domingo. Si nadie contesta, reserva en el primer sitio que le responda.</p></div>
+    </div>
+    <div class="ejemplo">
+      Haz tus cuentas: <b>3 plantones a la semana × 30 € de servicio medio = 360 € al mes</b> en huecos muertos. Sin contar los mensajes que quedan sin atender.
+      <small>Ejemplo ilustrativo con cifras tipo del sector. En la demo calculamos la cifra con los números reales de tu negocio, dichos por ti.</small>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Sin sistema / con Automatiza-T</h2></div>
+    <table class="tabla">
+      <tr><th></th><th>Sin sistema</th><th>Con Automatiza-T</th></tr>
+      <tr><td>Respuesta a un WhatsApp</td><td>Cuando puedes coger el móvil</td><td>En segundos, a cualquier hora</td></tr>
+      <tr><td>Reservas fuera de horario</td><td>Se pierden o esperan al día siguiente</td><td>Se cierran solas, en tu calendario</td></tr>
+      <tr><td>Recordatorios</td><td>A mano, si da tiempo</td><td>Automáticos, 24 h y 2 h antes, con confirmación</td></tr>
+      <tr><td>Hueco que se libera</td><td>Se queda vacío</td><td>Se ofrece solo a tu lista de espera</td></tr>
+      <tr><td>Tu agenda</td><td>Papel o memoria</td><td>Tu Google Calendar, actualizado al momento</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="como" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cómo funciona</h2>
+      <p>Tres pasos y cero trabajo técnico por tu parte.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="num">1</div><h3>Nos cuentas tu negocio</h3><p>Una sesión de datos de 30 minutos: tus servicios, precios, horarios, equipo y cómo hablas con tus clientes. Con eso construimos tu asistente.</p></div>
+      <div class="paso"><div class="num">2</div><h3>Lo instalamos y lo probamos</h3><p>En 7 días laborables: alta de tu número en la plataforma oficial de WhatsApp, conexión con tu Google Calendar y pruebas contigo hasta que responde como lo harías tú. Apruebas cada texto.</p></div>
+      <div class="paso"><div class="num">3</div><h3>Tu negocio reserva solo</h3><p>Desde el primer día: citas en tu calendario, recordatorios automáticos e informe mensual con las citas que el sistema te ha traído.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Así funciona: una conversación real</h2>
+      <p>Capturas reales de la prueba con el negocio de ejemplo Peluquería Mar Blau. Del «hola» a la cita confirmada, sin que el dueño toque el móvil.</p>
+    </div>
+    <div class="capturas">
+      <figure><img src="img/captura-1.jpg" alt="Conversación de WhatsApp: el asistente responde con servicios y precios"><figcaption><b>01 · El cliente escribe cuando quiere</b>El asistente responde al momento con servicios y precios.</figcaption></figure>
+      <figure><img src="img/captura-2.jpg" alt="Conversación de WhatsApp: huecos reales de la agenda con Lucía"><figcaption><b>02 · Huecos reales de la agenda</b>Solo ofrece horas libres, con el profesional que el cliente elige.</figcaption></figure>
+      <figure><img src="img/captura-3.jpg" alt="Conversación de WhatsApp: cita confirmada y aviso al dueño"><figcaption><b>03 · Cita confirmada y aviso al dueño</b>La reserva queda en la agenda y el negocio recibe el aviso.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Qué incluye el Pack Negocio en Automático</h2>
+      <p>Un solo pack, con el alcance cerrado por escrito. Sin sorpresas.</p>
+    </div>
+    <div class="incluye">
+      <div class="card"><h3><svg style="width:21px;height:21px;vertical-align:-4px;margin-right:8px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Asistente de reservas en WhatsApp</h3><ul>
+        <li>Responde al instante, 24/7, con tu tono</li>
+        <li>Precios, horarios, servicios y dirección</li>
+        <li>Reserva, cambia y cancela en tu agenda real</li>
+        <li>Si no sabe algo, te pasa la conversación</li>
+      </ul></div>
+      <div class="card"><h3><svg style="width:21px;height:21px;vertical-align:-4px;margin-right:8px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Recordatorios anti-plantón</h3><ul>
+        <li>Aviso 24 h y 2 h antes, con confirmación</li>
+        <li>Si no viene, el hueco se libera solo</li>
+        <li>Oferta automática a tu lista de espera</li>
+        <li>Reactivación de clientes que no vuelven</li>
+      </ul></div>
+      <div class="card"><h3><svg style="width:21px;height:21px;vertical-align:-4px;margin-right:8px" viewBox="0 0 24 24" fill="none" stroke="#1FE0C0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Contenido para tus redes</h3><ul>
+        <li>4 piezas cortas al mes para Instagram/TikTok</li>
+        <li>Hechas con tus servicios y tu temporada</li>
+        <li>Tú apruebas cada pieza antes de publicarla</li>
+        <li>Calendario mensual acordado contigo</li>
+      </ul></div>
+    </div>
+    <p class="condiciones" style="text-align:left;margin-top:22px">Y en la instalación, incluido: configuración completa de tu agenda, formación de 30 minutos para tu equipo, copia de seguridad diaria e informe mensual sencillo.</p>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div>
+      <h2>Esto no se entiende con un folleto. <span class="grad-text">Se entiende probándolo.</span></h2>
+      <p>Te montamos una demo gratuita de 15 minutos con <strong>tu</strong> negocio: tu nombre, tus servicios, tus horarios. Escribes como si fueras un cliente y ves a tu WhatsApp reservando solo, con la cita apareciendo en tu calendario.</p>
+      <p>Si te encaja, hablamos de precio. Si no, la demo es tuya igualmente.</p>
+      <a class="btn btn-wa" href="mailto:hola.automatizat@gmail.com?subject=Quiero%20mi%20demo%20gratuita%20de%2015%20min">Pedir mi demo gratuita</a>
+      <p style="margin-top:14px;font-size:.9rem">Contacto: <a href="mailto:hola.automatizat@gmail.com">hola.automatizat@gmail.com</a> · <a href="tel:+34620071759">620 07 17 59</a> (teléfono y WhatsApp) · Te respondemos en horario laborable.</p>
+    </div>
+    <img src="img/duena-tranquila.webp" alt="Dueña de una peluquería descansando en una terraza mediterránea mientras su negocio sigue reservando">
+  </div>
+</section>
+
+<section id="precios">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Precio claro. Sin letra pequeña escondida.</h2>
+      <p>Publicamos el precio porque no tenemos nada que esconder: esto es lo que cuesta y esto es lo que incluye.</p>
+    </div>
+    <div class="precios">
+      <div class="precio destacado">
+        <span class="plazas">3 plazas · El Campello – Alicante</span>
+        <h3>Fundador</h3>
+        <p class="desde">Solo los 3 primeros negocios, a cambio de testimonio y caso con cifras.</p>
+        <div class="cifra">290 € <small>instalación</small></div>
+        <div class="cifra" style="font-size:1.7rem">+ 99 €<small>/mes</small></div>
+        <ul>
+          <li>Pack Negocio en Automático completo</li>
+          <li>Este precio se te mantiene 12 meses</li>
+          <li>Mitad para empezar (145 €), mitad al verlo funcionando</li>
+          <li>Sin permanencia</li>
+        </ul>
+        <a class="btn btn-wa" href="#demo" style="width:100%;text-align:center">Quiero una plaza de fundador</a>
+      </div>
+      <div class="precio">
+        <h3>Estándar</h3>
+        <p class="desde">A partir del 4.º negocio, cuando los casos ya hablan por nosotros.</p>
+        <div class="cifra">590 € <small>instalación</small></div>
+        <div class="cifra" style="font-size:1.7rem">+ 149 €<small>/mes</small></div>
+        <ul>
+          <li>Pack Negocio en Automático completo</li>
+          <li>Soporte, mantenimiento y sistema 24/7</li>
+          <li>4 piezas de contenido al mes incluidas</li>
+          <li>Sin permanencia</li>
+        </ul>
+        <a class="btn btn-ghost" href="#demo" style="width:100%;text-align:center">Pedir demo</a>
+      </div>
+    </div>
+    <p class="condiciones">Precios sin IVA. Instalación en dos mitades: 50 % para empezar, 50 % el día que lo ves funcionando. Cuota mes a mes, sin permanencia: avisas antes del día 25 y se apaga al final del mes pagado. Tus datos de agenda te los entregamos en un archivo.</p>
+  </div>
+</section>
+
+<section class="testimonios">
+  <div class="wrap">
+    <div class="hueco">
+      <h3>Aquí irán los primeros casos reales</h3>
+      <p><strong>Pendiente: primeros fundadores.</strong> No publicamos testimonios inventados ni cifras de otros. Los 3 negocios fundadores entran a precio reducido precisamente a cambio de contar su caso con cifras reales tras el primer mes. Ese hueco se llenará con nombres, negocios y números de aquí, de la zona.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Preguntas frecuentes</h2></div>
+    <details><summary>¿Y si un cliente pregunta algo raro o se enfada?</summary><p>El sistema reconoce cuándo no sabe responder o cuándo la conversación se calienta, y deriva a una persona con un aviso a tu móvil. Nunca discute ni inventa respuestas.</p></details>
+    <details><summary>¿Necesito cambiar de número o de programa de agenda?</summary><p>No. Trabaja sobre tu WhatsApp de siempre (WhatsApp Business) y se conecta a tu Google Calendar. Si hoy apuntas en papel, te montamos la agenda digital dentro de la instalación.</p></details>
+    <details><summary>Mis clientes son mayores, ¿esto es para ellos?</summary><p>Esto atiende a los que escriben por WhatsApp —cada vez más, también de 50 y 60 años— y a todo el que busca cita fuera de horario, sin cambiar nada para quien prefiere tratar contigo en persona.</p></details>
+    <details><summary>¿Cuánto tarda en estar funcionando?</summary><p>7 días laborables desde la señal y desde que nos pases tus datos. Tú solo dedicas una sesión de datos de 30 minutos y la formación de otros 30.</p></details>
+    <details><summary>¿Qué pasa si no funciona o quiero cancelar?</summary><p>Está por escrito: si en los primeros 30 días el sistema no reserva ni una sola cita habiendo tráfico normal de mensajes, te devolvemos la segunda mitad de la instalación y apagas la cuota. Y no hay permanencia: cancelas cuando quieras, con aviso antes del día 25.</p></details>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>La próxima cita que pierdas<br>puede ser <span class="grad-text">esta misma noche</span>.</h2>
+    <p>Pide la demo gratuita de 15 minutos con tu propio negocio y decide viéndolo funcionar, no por un folleto.</p>
+    <a class="btn btn-wa" href="#demo">Quiero mi demo gratuita</a>
+    <p style="margin-top:16px;font-size:.9rem">3 plazas de fundador en El Campello – Alicante · 290 € + 99 €/mes · Sin permanencia</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Automatiza-T · Agencia local de automatización para negocios con agenda · El Campello – Alicante</span>
+    <span>Contacto: hola.automatizat@gmail.com · <a href="tel:+34620071759">620 07 17 59</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
